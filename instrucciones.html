@@ -1,0 +1,385 @@
+<!-- Instrucciones.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instrucciones & Simulación - MIPS32</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html">
+    <div class="logo">MIPS32 CPU</div>
+    </a> 
+    <ul>
+      <li><a href="instrucciones.html" class="active">Instrucciones & Simulación</a></li>
+      <li><a href="arquitectura.html">Arquitectura</a></li>
+      <li><a href="TipoR.html"> Tipo R </a></li>
+      <li><a href="TipoI.html"> Tipo I </a></li>
+      <li><a href="TipoJ.html"> Tipo J </a></li>
+      <li><a href="simulador_mips.html"> Simulador MIPS </a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Conjunto de Instrucciones Soportadas</h2>
+    <p style="margin-bottom: 1.5rem;">Haz clic en cualquier tarjeta para desplegar su descripción teórica y ejecutar la simulación en JavaScript.</p>
+
+    <!-- ADD -->
+    <div class="instruction-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span>ADD - Suma Aritmética</span>
+        <span class="badge">Tipo R</span>
+      </div>
+      <div class="card-body">
+        <p><strong>Fórmula:</strong> R[rd] = R[rs] + R[rt]</p>
+        <p>Suma los valores de los registros <code>$rs</code> y <code>$rt</code> y almacena el resultado en <code>$rd</code>.</p>
+        <div class="demo-box">
+          <h4> Simulación JavaScript:</h4>
+          <div class="inputs-group">
+            <label>$rs: <input type="number" id="add-rs" value="10"></label>
+            <label>$rt: <input type="number" id="add-rt" value="15"></label>
+            <button class="btn-sim" onclick="runADD()">Ejecutar ADD</button>
+          </div>
+          <div class="result-box" id="add-res">Resultado $rd: --</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB -->
+    <div class="instruction-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span>SUB - Resta Aritmética</span>
+        <span class="badge">Tipo R</span>
+      </div>
+      <div class="card-body">
+        <p><strong>Fórmula:</strong> R[rd] = R[rs] - R[rt]</p>
+        <p>Resta el contenido del registro <code>$rt</code> al registro <code>$rs</code> y guarda el resultado en <code>$rd</code>.</p>
+        <div class="demo-box">
+          <h4> Simulación JavaScript:</h4>
+          <div class="inputs-group">
+            <label>$rs: <input type="number" id="sub-rs" value="50"></label>
+            <label>$rt: <input type="number" id="sub-rt" value="20"></label>
+            <button class="btn-sim" onclick="runSUB()">Ejecutar SUB</button>
+          </div>
+          <div class="result-box" id="sub-res">Resultado $rd: --</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AND -->
+    <div class="instruction-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span>AND - Operación Lógica Y</span>
+        <span class="badge">Tipo R</span>
+      </div>
+      <div class="card-body">
+        <p><strong>Fórmula:</strong> R[rd] = R[rs] &amp; R[rt]</p>
+        <p>Realiza una operación AND bit a bit entre <code>$rs</code> y <code>$rt</code>.</p>
+        <div class="demo-box">
+          <h4> Simulación JavaScript:</h4>
+          <div class="inputs-group">
+            <label>$rs: <input type="number" id="and-rs" value="12"></label>
+            <label>$rt: <input type="number" id="and-rt" value="10"></label>
+            <button class="btn-sim" onclick="runAND()">Ejecutar AND</button>
+          </div>
+          <div class="result-box" id="and-res">Resultado $rd: --</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OR -->
+    <div class="instruction-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span>OR - Operación Lógica O</span>
+        <span class="badge">Tipo R</span>
+      </div>
+      <div class="card-body">
+        <p><strong>Fórmula:</strong> R[rd] = R[rs] | R[rt]</p>
+        <p>Realiza una operación OR bit a bit entre <code>$rs</code> y <code>$rt</code>.</p>
+        <div class="demo-box">
+          <h4> Simulación JavaScript:</h4>
+          <div class="inputs-group">
+            <label>$rs: <input type="number" id="or-rs" value="12"></label>
+            <label>$rt: <input type="number" id="or-rt" value="5"></label>
+            <button class="btn-sim" onclick="runOR()">Ejecutar OR</button>
+          </div>
+          <div class="result-box" id="or-res">Resultado $rd: --</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLT -->
+    <div class="instruction-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span>SLT - Set on Less Than</span>
+        <span class="badge">Tipo R</span>
+      </div>
+      <div class="card-body">
+        <p><strong>Fórmula:</strong> R[rd] = (R[rs] &lt; R[rt]) ? 1 : 0</p>
+        <p>Si el valor de <code>$rs</code> es menor que el de <code>$rt</code>, escribe 1 en <code>$rd</code>; de lo contrario escribe 0.</p>
+        <div class="demo-box">
+          <h4> Simulación JavaScript:</h4>
+          <div class="inputs-group">
+            <label>$rs: <input type="number" id="slt-rs" value="4"></label>
+            <label>$rt: <input type="number" id="slt-rt" value="8"></label>
+            <button class="btn-sim" onclick="runSLT()">Ejecutar SLT</button>
+          </div>
+          <div class="result-box" id="slt-res">Resultado $rd: --</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADDI -->
+    <div class="instruction-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span>ADDI - Suma Inmediata</span>
+        <span class="badge">Tipo I</span>
+      </div>
+      <div class="card-body">
+        <p><strong>Fórmula:</strong> R[rt] = R[rs] + SignExtImm</p>
+        <p>Suma el valor del registro <code>$rs</code> con una constante inmediata (<code>imm</code>) y guarda el resultado en <code>$rt</code>.</p>
+        <div class="demo-box">
+          <h4> Simulación JavaScript:</h4>
+          <div class="inputs-group">
+            <label>$rs: <input type="number" id="addi-rs" value="10"></label>
+            <label>Inmediato (imm): <input type="number" id="addi-imm" value="25"></label>
+            <button class="btn-sim" onclick="runADDI()">Ejecutar ADDI</button>
+          </div>
+          <div class="result-box" id="addi-res">Resultado $rt: --</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORI -->
+    <div class="instruction-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span>ORI - OR Inmediato</span>
+        <span class="badge">Tipo I</span>
+      </div>
+      <div class="card-body">
+        <p><strong>Fórmula:</strong> R[rt] = R[rs] | ZeroExtImm</p>
+        <p>Realiza una operación lógica OR bit a bit entre el registro <code>$rs</code> y un valor inmediato de 16 bits, guardando el resultado en <code>$rt</code>.</p>
+        <div class="demo-box">
+          <h4> Simulación JavaScript:</h4>
+          <div class="inputs-group">
+            <label>$rs: <input type="number" id="ori-rs" value="12"></label>
+            <label>Inmediato (imm): <input type="number" id="ori-imm" value="3"></label>
+            <button class="btn-sim" onclick="runORI()">Ejecutar ORI</button>
+          </div>
+          <div class="result-box" id="ori-res">Resultado $rt: --</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEQ -->
+    <div class="instruction-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span>BEQ - Branch on Equal (Salto Condicional)</span>
+        <span class="badge">Tipo I</span>
+      </div>
+      <div class="card-body">
+        <p><strong>Fórmula:</strong> if (R[rs] == R[rt]) PC = PC + 4 + BranchAddr</p>
+        <p>Compara los registros <code>$rs</code> y <code>$rt</code>; si son iguales, salta a la dirección destino; si no, continúa con la siguiente instrucción (<code>PC + 4</code>).</p>
+        <div class="demo-box">
+          <h4> Simulación JavaScript:</h4>
+          <div class="inputs-group">
+            <label>$rs: <input type="number" id="beq-rs" value="15"></label>
+            <label>$rt: <input type="number" id="beq-rt" value="15"></label>
+            <label>PC Actual: <input type="number" id="beq-pc" value="100"></label>
+            <label>Dirección Salto: <input type="number" id="beq-target" value="200"></label>
+            <button class="btn-sim" onclick="runBEQ()">Ejecutar BEQ</button>
+          </div>
+          <div class="result-box" id="beq-res">Estado del Salto: --</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SW  -->
+    <div class="instruction-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span>SW - Store Word (Guardar Palabra)</span>
+        <span class="badge">Tipo I</span>
+      </div>
+      <div class="card-body">
+        <p><strong>Fórmula:</strong> M[R[rs] + SignExtImm] = R[rt]</p>
+        <p>Guarda el valor del registro <code>$rt</code> en la dirección de memoria RAM especificada.</p>
+        <div class="demo-box">
+          <h4> Simulación de Memoria:</h4>
+          <div class="inputs-group">
+            <label>Valor ($rt): <input type="number" id="sw-val" value="99"></label>
+            <label>Dirección RAM: <input type="number" id="sw-addr" value="4"></label>
+            <button class="btn-sim" onclick="runSW()">Ejecutar SW</button>
+          </div>
+          <div class="result-box" id="sw-res">Estado RAM: [Dirección 4: 0]</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LW  -->
+    <div class="instruction-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span>LW - Load Word (Cargar Palabra)</span>
+        <span class="badge">Tipo I</span>
+      </div>
+      <div class="card-body">
+        <p><strong>Fórmula:</strong> R[rt] = M[R[rs] + SignExtImm]</p>
+        <p>Lee un dato almacenado en la memoria RAM y lo carga en el registro destino <code>$rt</code>.</p>
+        <div class="demo-box">
+          <h4> Simulación de Memoria:</h4>
+          <div class="inputs-group">
+            <label>Dirección RAM: <input type="number" id="lw-addr" value="4"></label>
+            <button class="btn-sim" style="background:#6366f1" onclick="runLW()">Ejecutar LW</button>
+          </div>
+          <div class="result-box" id="lw-res">Resultado $rt: --</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JUMP -->
+    <div class="instruction-card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span>J - Jump (Salto Incondicional)</span>
+        <span class="badge">Tipo J</span>
+      </div>
+      <div class="card-body">
+        <p><strong>Operación:</strong> PC = Target Address</p>
+        <p>Actualiza de forma incondicional el Contador de Programa (PC) a la dirección especificada en la instrucción.</p>
+        <div class="demo-box">
+          <h4> Simulación de PC:</h4>
+          <div class="inputs-group">
+            <label>PC Actual: <input type="number" id="pc-curr" value="100" readonly></label>
+            <label>Dirección Salto: <input type="number" id="pc-target" value="400"></label>
+            <button class="btn-sim" onclick="runJUMP()">Ejecutar J</button>
+          </div>
+          <div class="result-box" id="j-res">Nuevo PC: 100</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="card-section">
+      <h2> Tipos de Instrucciones</h2>
+       
+      <div class="Tipo R">
+        <h4>1. Instrucciones de Tipo R (R-Type)</h4>
+        <p>Utilizadas para operaciones aritméticas y lógicas en los registros. Ejemplos: <code>ADD</code>, <code>SUB</code>, <code>AND</code>, <code>OR</code>, <code>SLT</code>.</p>
+        <div class="btn-container-left">
+        <a href="TipoR.html" class="btn-secondary">Ver Instrucciones Tipo R ➔</a>
+        </div>
+      </div>
+
+       <br>
+      <div class="Tipo I">
+        <h4>2. Instrucciones de Tipo I (I-Type)</h4>
+        <p>Usan un inmediato de 16 bits: aritmética con inmediato, acceso a memoria y salto condicional. Ejemplos: <code>ADDI</code>, <code>ORI</code>, <code>LW</code>, <code>SW</code> y <code>BEQ</code>.</p>
+        <div class="btn-container-left">
+        <a href="TipoI.html" class="btn-secondary">Ver Instrucciones Tipo I ➔</a>
+        </div>
+      </div>
+
+       <br>
+      <div class="Tipo J">
+        <h4>3. Instrucciones de Salto (J-Type)</h4>
+        <p>Utilizadas para realizar saltos incondicionales en el flujo del programa. Ejemplo: <code>J</code> (Jump).</p>
+        <div class="btn-container-left">
+        <a href="TipoJ.html" class="btn-secondary">Ver Instrucciones Tipo J ➔</a>
+        </div>
+      </div>
+      </section>
+
+  </div>
+
+  <script>
+    // Control visual de despliegue
+    function toggleCard(headerEl) {
+      headerEl.classList.toggle('active');
+      const body = headerEl.nextElementSibling;
+      body.classList.toggle('open');
+    }
+
+    // --- LÓGICA DE SIMULACIÓN EN JS ---
+    function runADD() {
+      const rs = Number(document.getElementById('add-rs').value);
+      const rt = Number(document.getElementById('add-rt').value);
+      document.getElementById('add-res').innerText = `Resultado $rd: ${rs + rt}`;
+    }
+
+    function runSUB() {
+      const rs = Number(document.getElementById('sub-rs').value);
+      const rt = Number(document.getElementById('sub-rt').value);
+      document.getElementById('sub-res').innerText = `Resultado $rd: ${rs - rt}`;
+    }
+
+    function runAND() {
+      const rs = Number(document.getElementById('and-rs').value);
+      const rt = Number(document.getElementById('and-rt').value);
+      const res = rs & rt;
+      document.getElementById('and-res').innerText = `Resultado $rd: ${res} (Binario: ${(res >>> 0).toString(2).padStart(8, '0')})`;
+    }
+
+    function runOR() {
+      const rs = Number(document.getElementById('or-rs').value);
+      const rt = Number(document.getElementById('or-rt').value);
+      const res = rs | rt;
+      document.getElementById('or-res').innerText = `Resultado $rd: ${res} (Binario: ${(res >>> 0).toString(2).padStart(8, '0')})`;
+    }
+
+    function runSLT() {
+      const rs = Number(document.getElementById('slt-rs').value);
+      const rt = Number(document.getElementById('slt-rt').value);
+      const res = rs < rt ? 1 : 0;
+      document.getElementById('slt-res').innerText = `Resultado $rd: ${res} (${rs} < ${rt})`;
+    }
+
+    function runADDI() {
+      const rs = Number(document.getElementById('addi-rs').value);
+      const imm = Number(document.getElementById('addi-imm').value);
+      document.getElementById('addi-res').innerText = `Resultado $rt: ${rs + imm}`;
+    }
+
+    function runORI() {
+      const rs = Number(document.getElementById('ori-rs').value);
+      const imm = Number(document.getElementById('ori-imm').value);
+      const res = rs | imm;
+      document.getElementById('ori-res').innerText = `Resultado $rt: ${res} (Binario: ${(res >>> 0).toString(2).padStart(8, '0')})`;
+    }
+
+    function runBEQ() {
+      const rs = Number(document.getElementById('beq-rs').value);
+      const rt = Number(document.getElementById('beq-rt').value);
+      const pc = Number(document.getElementById('beq-pc').value);
+      const target = Number(document.getElementById('beq-target').value);
+
+      if (rs === rt) {
+        document.getElementById('beq-res').innerText = `Salto TOMADO (${rs} == ${rt}) ➔ Nuevo PC: ${target}`;
+      } else {
+        document.getElementById('beq-res').innerText = `Salto NO tomado (${rs} != ${rt}) ➔ Siguiente PC: ${pc + 4}`;
+      }
+    }
+
+    // Memoria RAM compartida entre SW y LW (sin duplicar)
+    const memory = {};
+    function runSW() {
+      const val = Number(document.getElementById('sw-val').value);
+      const addr = Number(document.getElementById('sw-addr').value);
+      memory[addr] = val;
+      document.getElementById('sw-res').innerText = `SW Exitoso: RAM[${addr}] = ${val}`;
+    }
+
+    function runLW() {
+      const addr = Number(document.getElementById('lw-addr').value);
+      const val = memory[addr] !== undefined ? memory[addr] : 0;
+      document.getElementById('lw-res').innerText = `LW Exitoso: $rt = ${val} (leído desde RAM[${addr}])`;
+    }
+
+    function runJUMP() {
+      const target = Number(document.getElementById('pc-target').value);
+      document.getElementById('pc-curr').value = target;
+      document.getElementById('j-res').innerText = `¡Salto realizado! El nuevo Contador de Programa (PC) es ${target}`;
+    }
+  </script>
+
+</body>
+</html>
